@@ -100,7 +100,7 @@ a{color:var(--ink)}
 <div class="stub"></div>
 <div class="body">
 <div class="head"><span id="tix">ADMIT ONE</span><span>№ 001</span></div>
-<p class="price">500 <small>LE</small></p>
+<p class="price">600 <small>LE</small></p>
 <div class="per">per person · entry to the boat + food &amp; drinks included</div>
 <p class="desc">An engagement session on the Nile. On Thursday 24 December, Gigi and Sokkary celebrate their engagement aboard Nile Anchor – Liberty, with Gigi b2b Sokkary on the decks. Doors open at 10 PM. Food and drinks are included, and entry is guest list only.</p>
 <a class="pay" id="pay" href="https://ipn.eg/S/omarabas97/instapay/448XOa" rel="noopener">
@@ -133,7 +133,7 @@ PAY WITH INSTAPAY</a>
 <section class="wrap" aria-label="How to get your ticket">
 <ol class="steps">
 <li><span class="n" aria-hidden="true">1</span><div><h2>TAP PAY WITH INSTAPAY</h2><p>The InstaPay app opens with the payment ready. No app on this phone? Copy the address above and pay from any banking app.</p></div></li>
-<li><span class="n" aria-hidden="true">2</span><div><h2>TICKET: 500 LE PER PERSON</h2><p>That’s your ticket for the night: entry to the boat, food and drinks included.</p></div></li>
+<li><span class="n" aria-hidden="true">2</span><div><h2>TICKET: 600 LE PER PERSON</h2><p>That’s your ticket for the night: entry to the boat, food and drinks included.</p></div></li>
 <li><span class="n" aria-hidden="true">3</span><div><h2>PUT YOUR NAME ON THE LIST</h2><p>Type your full name as it appears on your transfer, then confirm.</p>
 <form class="list" id="listform" novalidate>
 <label for="gname">Your full name</label>
@@ -191,14 +191,14 @@ PAY WITH INSTAPAY</a>
 .snd{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--silver);background:rgba(13,12,12,.88);color:var(--ink);font:400 17px Anton,Impact,sans-serif;letter-spacing:.06em;cursor:pointer}
 .snd:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .snd svg{width:20px;height:20px}
-#sc{position:fixed;left:-9999px;top:0;width:300px;height:166px;border:0}
+#sc{position:fixed;left:0;bottom:0;width:2px;height:2px;border:0;opacity:.01;pointer-events:none}
 </style>
 <button class="snd" id="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span id="sndt">SOUND ON</span></button>
 <iframe id="sc" title="Sokkary — Instincto" allow="autoplay" tabindex="-1" aria-hidden="true" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F2410470123&amp;secret_token=s-M7N1n6rfwMV&amp;auto_play=false&amp;visual=false"></iframe>
 <script src="https://w.soundcloud.com/player/api.js"></script>
 <script>
 {
-  const DROP_START = 50, DROP_END = 90; // seconds into the track: the drop loops between these
+  const DROP_START = 50, DROP_END = 95; // seconds into the track: the drop loops between these
   const btn = document.getElementById('snd'), label = document.getElementById('sndt');
   let w = null, ready = false, on = false, started = false;
   const S = DROP_START * 1000, E = DROP_END * 1000;
@@ -210,8 +210,7 @@ PAY WITH INSTAPAY</a>
     w = SC.Widget(document.getElementById('sc'));
     const Ev = SC.Widget.Events;
     w.bind(Ev.READY, () => { ready = true; });
-    w.bind(Ev.PLAY, () => w.getPosition(p => { if (p < S - 500 || p > E) w.seekTo(S); }));
-    w.bind(Ev.PLAY_PROGRESS, e => { if (e.currentPosition >= E) w.seekTo(S); });
+        w.bind(Ev.PLAY_PROGRESS, e => { if (e.currentPosition >= E) w.seekTo(S); });
     w.bind(Ev.FINISH, () => { w.seekTo(S); w.play(); });
   };
   if (document.readyState === 'complete') init(); else addEventListener('load', init);
