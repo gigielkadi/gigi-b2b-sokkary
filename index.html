@@ -6,7 +6,7 @@
 <title>Gigi B2B Sokkary — Tickets</title>
 <meta name="claude:search" content="A dark, rave-flyer style ticket page for an engagement party on a boat. It opens with the party poster, then guests tap a button that opens InstaPay to pay for their ticket and send the receipt on WhatsApp. Chrome lettering, a pencil portrait, a red grid floor and rubber stamps, like a club event page.">
 <meta property="og:title" content="GIGI B2B SOKKARY — Engagement Session">
-<meta property="og:description" content="24.12.26 · Doors 10 PM · Nile Anchor – Liberty. Get your ticket via InstaPay.">
+<meta property="og:description" content="24.12.26 · 10:30 PM – 1:30 AM · Nile Anchor – Liberty, Agouza. Get your ticket via InstaPay.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -58,7 +58,7 @@ a{color:var(--ink)}
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 14px; letter-spacing: 0.2em; color: #A9AAAD">DOORS</span>
-<span style="font-family: 'Anton', sans-serif; font-size: 34px; letter-spacing: 0.02em; color: #F4F4F5">10 PM</span>
+<span style="font-family: 'Anton', sans-serif; font-size: 34px; letter-spacing: 0.02em; color: #F4F4F5">10:30 PM</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; width: 331px"><span style="font-size: 14px; letter-spacing: 0.2em; color: rgb(169, 170, 173)">VENUE</span><span style="font-family: Anton, sans-serif; font-size: 34px; letter-spacing: 0.02em; color: rgb(244, 244, 245)">NILE ANCHOR - LIBERTY</span></div>
 
@@ -102,12 +102,13 @@ a{color:var(--ink)}
 <div class="head"><span id="tix">ADMIT ONE</span><span>№ 001</span></div>
 <p class="price">650 <small>LE</small></p>
 <div class="per">per person · entry to the boat + food &amp; drinks included</div>
-<p class="desc">An engagement session on the Nile. On Thursday 24 December, Gigi and Sokkary celebrate their engagement aboard Nile Anchor – Liberty, with Gigi b2b Sokkary on the decks. Doors open at 10 PM. Food and drinks are included, and entry is guest list only.</p>
+<div class="per">Thursday 24 December · 10:30 PM – 1:30 AM</div>
+<p class="desc">Egypt’s new favorite techno duo gets engaged on the Nile. On Thursday 24 December, Gigi and Sokkary celebrate their engagement aboard Nile Anchor – Liberty in Agouza, with the long awaited debut of the lifetime duo: Gigi B2B Sokkary on the decks joined by special guests. Doors open at 10:30 PM. Food and drinks are included, and entry is guest list only.</p>
 <a class="pay" id="pay" href="https://ipn.eg/S/omarabas97/instapay/448XOa" rel="noopener">
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg>
 PAY WITH INSTAPAY</a>
 <div class="to">
-<div>Paying to<br><b>Omar Abbas</b><br><span id="ipa">omarabas97@instapay</span></div>
+<div>Paying to<br><b>Reservation Manager - Omar Abbas</b><br><span id="ipa">omarabas97@instapay</span></div>
 <button class="copy" id="copy" type="button">Copy address</button>
 </div>
 </div>
@@ -199,25 +200,27 @@ PAY WITH INSTAPAY</a>
 <script>
 {
   const DROP_START = 50, DROP_END = 95; // seconds into the track: the drop loops between these
-  const btn = document.getElementById('snd'), label = document.getElementById('sndt');
-  let w = null, ready = false, on = false, started = false;
   const S = DROP_START * 1000, E = DROP_END * 1000;
-  const set = v => { on = v; btn.setAttribute('aria-pressed', v); label.textContent = v ? 'SOUND OFF' : 'SOUND ON'; };
-  const start = () => { if (!ready) return; if (!started) { w.seekTo(S); started = true; } w.setVolume(100); w.play(); set(true); };
-  const stop = () => { if (w) w.pause(); set(false); };
+  const btn = document.getElementById('snd'), label = document.getElementById('sndt');
+  const types = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+  let w = null, ready = false, on = false, want = true, seeked = false;
+  const show = v => { on = v; btn.setAttribute('aria-pressed', v); label.textContent = v ? 'SOUND OFF' : 'SOUND ON'; };
+  const play = () => { want = true; if (ready) w.play(); };
+  const unhook = () => types.forEach(t => removeEventListener(t, kick, true));
+  const kick = e => { if (e && btn.contains(e.target)) return; if (!on && want) play(); };
   const init = () => {
     if (!window.SC) return;
     w = SC.Widget(document.getElementById('sc'));
     const Ev = SC.Widget.Events;
-    w.bind(Ev.READY, () => { ready = true; });
-        w.bind(Ev.PLAY_PROGRESS, e => { if (e.currentPosition >= E) w.seekTo(S); });
+    w.bind(Ev.READY, () => { ready = true; w.setVolume(100); if (want) w.play(); });
+    w.bind(Ev.PLAY, () => { show(true); unhook(); if (!seeked) { seeked = true; w.seekTo(S); } });
+    w.bind(Ev.PAUSE, () => show(false));
+    w.bind(Ev.PLAY_PROGRESS, e => { if (e.currentPosition >= E || e.currentPosition < S - 2000) w.seekTo(S); });
     w.bind(Ev.FINISH, () => { w.seekTo(S); w.play(); });
   };
-  if (document.readyState === 'complete') init(); else addEventListener('load', init);
-  btn.addEventListener('click', e => { e.stopPropagation(); on ? stop() : start(); });
-  const types = ['pointerdown', 'touchstart', 'keydown'];
-  const first = e => { if (btn.contains(e.target) || started) return; start(); if (started) types.forEach(t => removeEventListener(t, first)); };
-  types.forEach(t => addEventListener(t, first, { passive: true }));
+  if (window.SC) init(); else addEventListener('load', init);
+  types.forEach(t => addEventListener(t, kick, { capture: true, passive: true }));
+  btn.addEventListener('click', () => { if (on) { want = false; w && w.pause(); } else play(); });
 }
 </script>
 </body>
