@@ -75,18 +75,6 @@ a{color:var(--ink)}
 </header>
 
 <style>
-.track{margin-top:28px}
-.track h2{margin:0 0 4px;font:400 26px/1.1 Anton,Impact,sans-serif;letter-spacing:.04em}
-.track p{margin:0 0 12px;color:var(--silver);font-size:14px}
-.track iframe{display:block;width:100%;height:166px;border:0;border-radius:12px;background:#141313}
-</style>
-<section class="wrap track" aria-labelledby="trk">
-<h2 id="trk">SOKKARY — INSTINCTO</h2>
-<p>A preview for the night. Tap play.</p>
-<iframe id="sc" title="Sokkary — Instincto, preview" allow="autoplay" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fsokkarymusic%2Fsokkary-instincto_mstr1%2Fs-M7N1n6rfwMV&amp;color=%23e0342a&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
-</section>
-
-<style>
 .ticket{position:relative;margin:28px 0 0;background:#DCDDDF;color:#141313;border-radius:18px;overflow:hidden}
 .ticket .stub{height:14px;background:var(--red)}
 .ticket .body{padding:24px 22px 22px}
@@ -198,18 +186,39 @@ PAY WITH INSTAPAY</a>
   });
 }
 </script>
+
+<style>
+.snd{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--silver);background:rgba(13,12,12,.88);color:var(--ink);font:400 17px Anton,Impact,sans-serif;letter-spacing:.06em;cursor:pointer}
+.snd:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.snd svg{width:20px;height:20px}
+#sc{position:fixed;left:-9999px;top:0;width:300px;height:166px;border:0}
+</style>
+<button class="snd" id="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span id="sndt">SOUND ON</span></button>
+<iframe id="sc" title="Sokkary — Instincto" allow="autoplay" tabindex="-1" aria-hidden="true" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F2410470123&amp;secret_token=s-M7N1n6rfwMV&amp;auto_play=false&amp;visual=false"></iframe>
 <script src="https://w.soundcloud.com/player/api.js"></script>
 <script>
 {
-  const START = 0, LENGTH = 45; // seconds: where the preview starts and how long it plays
-  const go = () => {
+  const DROP_START = 50, DROP_END = 90; // seconds into the track: the drop loops between these
+  const btn = document.getElementById('snd'), label = document.getElementById('sndt');
+  let w = null, ready = false, on = false, started = false;
+  const S = DROP_START * 1000, E = DROP_END * 1000;
+  const set = v => { on = v; btn.setAttribute('aria-pressed', v); label.textContent = v ? 'SOUND OFF' : 'SOUND ON'; };
+  const start = () => { if (!ready) return; if (!started) { w.seekTo(S); started = true; } w.setVolume(100); w.play(); set(true); };
+  const stop = () => { if (w) w.pause(); set(false); };
+  const init = () => {
     if (!window.SC) return;
-    const w = SC.Widget(document.getElementById('sc'));
-    const E = SC.Widget.Events;
-    w.bind(E.PLAY, () => w.getPosition(p => { if (p < START * 1000 || p > (START + LENGTH) * 1000) w.seekTo(START * 1000); }));
-    w.bind(E.PLAY_PROGRESS, e => { if (e.currentPosition >= (START + LENGTH) * 1000) { w.pause(); w.seekTo(START * 1000); } });
+    w = SC.Widget(document.getElementById('sc'));
+    const Ev = SC.Widget.Events;
+    w.bind(Ev.READY, () => { ready = true; });
+    w.bind(Ev.PLAY, () => w.getPosition(p => { if (p < S - 500 || p > E) w.seekTo(S); }));
+    w.bind(Ev.PLAY_PROGRESS, e => { if (e.currentPosition >= E) w.seekTo(S); });
+    w.bind(Ev.FINISH, () => { w.seekTo(S); w.play(); });
   };
-  if (document.readyState === 'complete') go(); else addEventListener('load', go);
+  if (document.readyState === 'complete') init(); else addEventListener('load', init);
+  btn.addEventListener('click', e => { e.stopPropagation(); on ? stop() : start(); });
+  const types = ['pointerdown', 'touchstart', 'keydown'];
+  const first = e => { if (btn.contains(e.target) || started) return; start(); if (started) types.forEach(t => removeEventListener(t, first)); };
+  types.forEach(t => addEventListener(t, first, { passive: true }));
 }
 </script>
 </body>
