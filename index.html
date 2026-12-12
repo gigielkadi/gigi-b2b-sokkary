@@ -189,12 +189,14 @@ PAY WITH INSTAPAY</a>
 </script>
 
 <style>
-.snd{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--silver);background:rgba(13,12,12,.88);color:var(--ink);font:400 17px Anton,Impact,sans-serif;letter-spacing:.06em;cursor:pointer}
+.sndw{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.sndw small{padding:3px 8px;border-radius:6px;background:rgba(13,12,12,.88);color:var(--silver);font:700 11px 'Space Mono',monospace;letter-spacing:.12em}
+.snd{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--silver);background:rgba(13,12,12,.88);color:var(--ink);font:400 17px Anton,Impact,sans-serif;letter-spacing:.06em;cursor:pointer}
 .snd:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .snd svg{width:20px;height:20px}
 #sc{position:fixed;left:0;bottom:0;width:2px;height:2px;border:0;opacity:.01;pointer-events:none}
 </style>
-<button class="snd" id="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span id="sndt">SOUND ON</span></button>
+<div class="sndw"><button class="snd" id="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span id="sndt">SOUND ON</span></button><small>INSTINCTO - SOKKARY unreleased</small></div>
 <iframe id="sc" title="Sokkary — Instincto" allow="autoplay" tabindex="-1" aria-hidden="true" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F2410470123&amp;secret_token=s-M7N1n6rfwMV&amp;auto_play=false&amp;visual=false"></iframe>
 <script src="https://w.soundcloud.com/player/api.js"></script>
 <script>
